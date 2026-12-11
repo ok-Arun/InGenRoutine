@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'InGenRoutine-Android-Source.zip'
+      - '.github/workflows/android-apk.yml'
 
 permissions:
   contents: read
