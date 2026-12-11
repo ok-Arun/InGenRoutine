@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'InGenRoutine-Android-Source.zip'
+      - 'InGenRoutine-Android-Source-Fixed.zip'
       - '.github/workflows/android-apk.yml'
 
 permissions:
@@ -22,8 +23,16 @@ jobs:
 
       - name: Extract Android project
         run: |
-          test -f InGenRoutine-Android-Source.zip
-          unzip -q InGenRoutine-Android-Source.zip -d .
+          if [ -f InGenRoutine-Android-Source-Fixed.zip ]; then
+            PROJECT_ZIP="InGenRoutine-Android-Source-Fixed.zip"
+          elif [ -f InGenRoutine-Android-Source.zip ]; then
+            PROJECT_ZIP="InGenRoutine-Android-Source.zip"
+          else
+            echo "Android source ZIP not found in repository root."
+            exit 1
+          fi
+          echo "Using $PROJECT_ZIP"
+          unzip -q "$PROJECT_ZIP" -d .
           test -f InGenRoutine/settings.gradle.kts
           test -f InGenRoutine/app/build.gradle.kts
 
